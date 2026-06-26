@@ -15,10 +15,7 @@ const stepNumber = document.getElementById('stepNumber');
 const questions = [
     "Как тебя зовут?",
     "Из какого города ты приехал?",
-    "Каким ты видишь себя через год?",
-    "Что хочешь успеть сделать?",
-    "Что мешает тебе сегодня?",
-    "Что скажешь себе будущему?",
+    "Что бы ты сказал себе через год?",
     "На какую почту отправить письмо через год?"
 ];
 
@@ -107,14 +104,14 @@ function finishJourney() {
     questionScreen.classList.remove('active');
     resultScreen.classList.add('active');
 
-    const [name, city, dream, goal, obstacle, letter, email] = answers;
+    const [name, city, message, email] = answers;
     const today = new Date();
     const returnDate = new Date(today);
     returnDate.setFullYear(returnDate.getFullYear() + 1);
 
-    renderLetter({ name, city, dream, goal, obstacle, letter, today, returnDate });
+    renderLetter({ name, city, message, today, returnDate });
     renderTravelerCard({ name, city, today, returnDate });
-    saveToLocalStorage({ name, city, dream, goal, obstacle, letter, email, today: today.toISOString(), returnDate: returnDate.toISOString() });
+    saveToLocalStorage({ name, city, message, email, today: today.toISOString(), returnDate: returnDate.toISOString() });
 }
 
 // ===== СОХРАНЕНИЕ =====
@@ -126,7 +123,7 @@ function saveToLocalStorage(data) {
 }
 
 // ===== РЕНДЕР ПИСЬМА =====
-function renderLetter({ name, city, dream, goal, obstacle, letter, today, returnDate }) {
+function renderLetter({ name, city, message, today, returnDate }) {
     const formatDate = (d) => d.toLocaleDateString('ru-RU', {
         day: 'numeric', month: 'long', year: 'numeric'
     });
@@ -136,15 +133,8 @@ function renderLetter({ name, city, dream, goal, obstacle, letter, today, return
         <p>Точка старта: <strong>${city}</strong></p>
         <p>Дата: <strong>${formatDate(today)}</strong></p>
         <hr>
-        <p> Каким ты хочешь стать:</p>
-        <blockquote>${dream}</blockquote>
-        <p>Что хочешь успеть:</p>
-        <blockquote>${goal}</blockquote>
-        <p>Что может помешать:</p>
-        <blockquote>${obstacle}</blockquote>
-        <hr>
-        <p>Твоё послание:</p>
-        <blockquote><em>${letter}</em></blockquote>
+        <p>Твоё послание себе будущему:</p>
+        <blockquote><em>${message}</em></blockquote>
         <hr>
         <p style="text-align: center; color: #d63a3a; margin-top: 25px;">
             Письмо придёт <strong>${formatDate(returnDate)}</strong><br><br>
@@ -160,7 +150,7 @@ function renderTravelerCard({ name, city, today, returnDate }) {
     });
 
     document.getElementById('cardName').textContent = name.toUpperCase();
-    document.getElementById('cardCity').textContent = ` ${city}`;
+    document.getElementById('cardCity').textContent = `${city}`;
     document.getElementById('cardDate').textContent = formatDate(today);
     document.getElementById('cardReturnDate').textContent = formatDate(returnDate);
 }
@@ -176,10 +166,8 @@ downloadBtn.addEventListener('click', async () => {
             logging: false
         });
         
-    
         const pngUrl = canvas.toDataURL('image/png');
         
-
         const link = document.createElement('a');
         link.download = 'studvesna-traveler-card.png';
         link.href = pngUrl;
