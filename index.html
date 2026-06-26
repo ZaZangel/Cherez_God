@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Через год | Студвесна 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <main class="game-container">
+        <!-- Стартовый экран -->
+        <section id="welcome-screen" class="screen active">
+            <div class="hero">
+                <div class="title-block">
+                    <p class="festival">СПЕЦПРОЕКТ СТУДВЕСНА '26</p>
+                    <h1>ЧЕРЕЗ ГОД</h1>
+                    <p class="subtitle">
+                        Большое видится на расстоянии.<br>
+                        Иногда это расстояние — один год.
+                    </p>
+                    <button id="startBtn" class="pixel-btn">НАЧАТЬ ПУТЬ</button>
+                </div>
+                <div class="character-block">
+                    <img src="lion.png" alt="Лев" class="character">
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран вопросов -->
+        <section id="question-screen" class="screen">
+            <div class="dialog-box">
+                <div class="progress">
+                    <span id="stepNumber">1 / 7</span>
+                </div>
+                <div class="npc">
+                    <img src="lion.png" alt="Лев" class="npc-character">
+                    <div class="speech">
+                        <p id="questionText">Как тебя зовут?</p>
+                    </div>
+                </div>
+                <input type="text" id="answerInput" class="input-field" placeholder="Напиши здесь...">
+                <input type="email" id="emailInput" class="input-field" placeholder="твоя@почта.ru" style="display:none;">
+                <p id="emailHint" class="email-hint" style="display:none;"> На эту почту через год придёт твоё письмо</p>
+                <button id="nextBtn" class="pixel-btn">ДАЛЕЕ →</button>
+            </div>
+        </section>
+
+        <!-- Финальный экран -->
+        <section id="result-screen" class="screen">
+            <div class="letter-card">
+                <h2>ПИСЬМО СОХРАНЕНО</h2>
+                <div id="letterContent"></div>
+                <button class="pixel-btn" onclick="location.reload()">ПРОЙТИ СНОВА</button>
+            </div>
+
+            <div class="traveler-card-wrapper">
+                <div id="travelerCard" class="traveler-card">
+                    <div class="card-header">
+                        <span class="card-badge"> СТУДВЕСНА '26</span>
+                        <span class="card-date" id="cardDate"></span>
+                    </div>
+                    <div class="card-body">
+                        <h3 id="cardName">—</h3>
+                        <p class="card-city" id="cardCity">—</p>
+                        <div class="card-divider"></div>
+                        <p class="card-return">вернусь сюда через год</p>
+                        <p class="card-return-date" id="cardReturnDate">—</p>
+                    </div>
+                    <div class="card-footer">
+                        #БольшоеВидитсяНаРасстоянии
+                    </div>
+                </div>
+                <button id="downloadBtn" class="pixel-btn download-btn"> СКАЧАТЬ КАРТОЧКУ (JPG)</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
